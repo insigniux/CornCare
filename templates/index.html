@@ -1,0 +1,93 @@
+{% include "header.html" %}
+
+<main class="bg-white text-slate-800 font-sans">
+<!-- HERO SECTION -->
+<section class="bg-white py-20">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="text-center">
+      <h2 class="text-3xl sm:text-4xl font-bold text-emerald-700">
+        Sistem Deteksi Penyakit Tanaman Daun Jagung
+      </h2>
+      <p class="mt-4 max-w-2xl mx-auto text-slate-600">
+        Deteksi penyakit daun jagung menggunakan metode Convolutional Neural Network (CNN)
+        dengan antarmuka modern, ringan, dan mudah digunakan.
+      </p>
+      <div class="mt-8 flex justify-center gap-4">
+        <a href="{{ url_for('deteksi') }}" 
+           class="bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-3 rounded-xl font-semibold shadow">
+          Mulai Deteksi
+        </a>
+        <a href="{{ url_for('penanganan') }}" 
+           class="border border-emerald-600 text-emerald-700 hover:bg-emerald-50 px-6 py-3 rounded-xl font-semibold">
+          Penanganan Penyakit
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- SLIDER SECTION -->
+  <section class="py-16">
+    <div class="mx-auto max-w-5xl px-4">
+      <div class="relative overflow-hidden rounded-2xl shadow-lg border border-emerald-100">
+        <div id="carousel" class="flex transition-transform duration-700 ease-out">
+          <img src="{{ url_for('static', filename='images/img1.jpg') }}" class="w-full object-cover aspect-[16/9]" alt="img1">
+          <img src="{{ url_for('static', filename='images/img2.jpg') }}" class="w-full object-cover aspect-[16/9]" alt="img2">
+          <img src="{{ url_for('static', filename='images/img3.jpg') }}" class="w-full object-cover aspect-[16/9]" alt="img3">
+          <img src="{{ url_for('static', filename='images/img4.jpg') }}" class="w-full object-cover aspect-[16/9]" alt="img4">
+        </div>
+        <div class="absolute bottom-4 right-4 flex gap-2">
+          <button data-slide="0" class="h-2.5 w-2.5 rounded-full bg-emerald-600"></button>
+          <button data-slide="1" class="h-2.5 w-2.5 rounded-full bg-emerald-200"></button>
+          <button data-slide="2" class="h-2.5 w-2.5 rounded-full bg-emerald-200"></button>
+          <button data-slide="3" class="h-2.5 w-2.5 rounded-full bg-emerald-200"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFO SECTION -->
+  <section class="bg-emerald-50 py-16">
+    <div class="mx-auto max-w-6xl px-4 text-center">
+      <h3 class="text-2xl font-bold text-emerald-700 mb-6">
+        Tentang Sistem Ini
+      </h3>
+      <p class="max-w-3xl mx-auto text-slate-700 leading-relaxed">
+        Sistem ini membantu petani dalam mengidentifikasi penyakit daun jagung secara otomatis 
+        dengan mengunggah gambar daun. Model Convolutional Neural Network akan menganalisis citra 
+        dan memberikan hasil deteksi dengan tingkat akurasi tinggi.
+      </p>
+    </div>
+  </section>
+
+  <!-- GALLERY SECTION -->
+  <section class="py-16">
+    <div class="mx-auto max-w-7xl px-4">
+      <h3 class="text-2xl font-bold text-emerald-700 text-center mb-8">Galeri Daun Jagung</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+        <img src="{{ url_for('static', filename='images/img1.jpg') }}" class="rounded-xl shadow hover:scale-105 transition" alt="img1">
+        <img src="{{ url_for('static', filename='images/img2.jpg') }}" class="rounded-xl shadow hover:scale-105 transition" alt="img2">
+        <img src="{{ url_for('static', filename='images/img3.jpg') }}" class="rounded-xl shadow hover:scale-105 transition" alt="img3">
+        <img src="{{ url_for('static', filename='images/img4.jpg') }}" class="rounded-xl shadow hover:scale-105 transition" alt="img4">
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  // Carousel sederhana
+  const track = document.getElementById('carousel');
+  const dots = Array.from(document.querySelectorAll('[data-slide]'));
+  let index = 0;
+  function go(i) {
+    index = i % dots.length;
+    const w = track.children[0].clientWidth;
+    track.style.transform = `translateX(-${w * index}px)`;
+    dots.forEach((d, di) => d.classList.toggle('bg-emerald-600', di === index));
+    dots.forEach((d, di) => d.classList.toggle('bg-emerald-200', di !== index));
+  }
+  dots.forEach(d => d.addEventListener('click', e => go(+e.currentTarget.dataset.slide)));
+  setInterval(() => go(index + 1), 3500);
+</script>
+
+{% include "footer.html" %}

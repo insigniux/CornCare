@@ -1,0 +1,29 @@
+{% include "header.html" %}
+
+<main class="min-h-screen flex items-center justify-center bg-white">
+  <div class="w-full max-w-md bg-white border rounded-2xl p-8 shadow">
+    <h2 class="text-2xl font-bold text-emerald-700 mb-6 text-center">Login</h2>
+
+    <form method="POST" class="space-y-4">
+      <input type="text" name="username" placeholder="Username"
+             class="w-full border rounded-lg p-3" required>
+
+      <input type="password" name="password" placeholder="Password"
+             class="w-full border rounded-lg p-3" required>
+
+      <button type="submit"
+              class="w-full bg-emerald-600 hover:bg-emerald-700 text-white p-3 rounded-lg">
+        Login
+      </button>
+    </form>
+
+    <p class="mt-4 text-center text-sm">
+      Belum punya akun?
+      <a href="{{ url_for('register') }}" class="text-emerald-600 font-semibold">
+        Register
+      </a>
+    </p>
+  </div>
+</main>
+
+{% include "footer.html" %}

@@ -1,0 +1,12 @@
+{
+  "train": 2060,
+  "val": 441,
+  "test": 442,
+  "classes": [
+    "bacterial_leaf_streak",
+    "common_rust",
+    "gray_leaf_spot",
+    "healthy",
+    "maize_chlorotic_mottle_virus"
+  ]
+}

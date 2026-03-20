@@ -1,0 +1,81 @@
+{% include "header.html" %}
+
+<main class="relative bg-white text-slate-800">
+  <!-- Background lembut -->
+  <div class="absolute inset-0 -z-10">
+    <img src="{{ url_for('static', filename='images/back2.png') }}" 
+         alt="background" 
+         class="h-full w-full object-cover opacity-25">
+    <div class="absolute inset-0 bg-gradient-to-b from-white/70 via-white/90 to-white"></div>
+  </div>
+
+  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
+    <h1 class="text-3xl sm:text-4xl font-bold text-emerald-700 text-center mb-8">
+      Penanganan Penyakit Daun Jagung
+    </h1>
+
+    <!-- GRID GALERI -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+      <a href="{{ url_for('static', filename='images/images gallery/bulai_daun.png') }}" 
+         data-lightbox="daun-jagung" 
+         data-title="Bulai Daun">
+        <img src="{{ url_for('static', filename='images/images gallery/bulai_daun.jpg') }}" 
+             alt="Bulai Daun"
+             class="rounded-2xl border border-emerald-100 shadow-soft hover:scale-105 transition-transform duration-300">
+      </a>
+
+      <a href="{{ url_for('static', filename='images/images gallery/gejala_hawar_daun.png') }}" 
+         data-lightbox="daun-jagung" 
+         data-title="Gejala Hawar Daun">
+        <img src="{{ url_for('static', filename='images/images gallery/gejala_hawar_daun.jpg') }}" 
+             alt="Gejala Hawar Daun"
+             class="rounded-2xl border border-emerald-100 shadow-soft hover:scale-105 transition-transform duration-300">
+      </a>
+
+      <a href="{{ url_for('static', filename='images/images gallery/gejala_bercak_daun.png') }}" 
+         data-lightbox="daun-jagung" 
+         data-title="Gejala Bercak Daun">
+        <img src="{{ url_for('static', filename='images/images gallery/gejala_bercak_daun.jpg') }}" 
+             alt="Gejala Bercak Daun"
+             class="rounded-2xl border border-emerald-100 shadow-soft hover:scale-105 transition-transform duration-300">
+      </a>
+
+      <a href="{{ url_for('static', filename='images/images gallery/hawar_daun_komplikasi.png') }}" 
+         data-lightbox="daun-jagung" 
+         data-title="Hawar Daun Komplikasi">
+        <img src="{{ url_for('static', filename='images/images gallery/hawar_daun_komplikasi.jpg') }}" 
+             alt="Hawar Daun Komplikasi"
+             class="rounded-2xl border border-emerald-100 shadow-soft hover:scale-105 transition-transform duration-300">
+      </a>
+    </div>
+
+    <!-- SECTION INFORMASI -->
+    <div class="mt-16 grid md:grid-cols-3 gap-8">
+      <article class="rounded-2xl border border-emerald-100 bg-white p-6 shadow-soft">
+        <h2 class="font-semibold text-emerald-700 text-lg">Bulai Daun</h2>
+        <p class="mt-2 text-slate-600 text-sm leading-relaxed">
+          Penyakit ini disebabkan oleh jamur <em>Peronosclerospora maydis</em>. 
+          Pencegahan dilakukan dengan menggunakan benih tahan penyakit dan melakukan rotasi tanaman.
+        </p>
+      </article>
+
+      <article class="rounded-2xl border border-emerald-100 bg-white p-6 shadow-soft">
+        <h2 class="font-semibold text-emerald-700 text-lg">Hawar Daun</h2>
+        <p class="mt-2 text-slate-600 text-sm leading-relaxed">
+          Disebabkan oleh bakteri <em>Pseudomonas avenae</em>. 
+          Kendalikan dengan menjaga kelembaban, sanitasi lahan, dan aplikasi fungisida preventif.
+        </p>
+      </article>
+
+      <article class="rounded-2xl border border-emerald-100 bg-white p-6 shadow-soft">
+        <h2 class="font-semibold text-emerald-700 text-lg">Bercak Daun</h2>
+        <p class="mt-2 text-slate-600 text-sm leading-relaxed">
+          Gejala berupa bercak cokelat pada daun yang meluas saat lembab. 
+          Gunakan varietas tahan penyakit dan hindari irigasi berlebihan.
+        </p>
+      </article>
+    </div>
+  </section>
+</main>
+
+{% include "footer.html" %}

@@ -1,0 +1,82 @@
+{% include "header.html" %}
+
+<main class="max-w-7xl mx-auto px-6 py-12">
+
+  <!-- TITLE -->
+  <h2 class="text-3xl font-bold text-emerald-700 mb-10">
+    Dashboard Informasi Deteksi Penyakit Daun Jagung
+  </h2>
+
+  <!-- ================= MODEL STATISTICS ================= -->
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+
+    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-6 shadow-sm">
+      <p class="text-sm font-semibold text-emerald-700">Total Dataset</p>
+      <p class="text-3xl font-bold text-emerald-800 mt-2">
+        {{ stats.total_dataset }}
+      </p>
+    </div>
+
+    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-6 shadow-sm">
+      <p class="text-sm font-semibold text-emerald-700">Jumlah Kelas</p>
+      <p class="text-3xl font-bold text-emerald-800 mt-2">
+        {{ stats.num_classes }}
+      </p>
+    </div>
+
+    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-6 shadow-sm">
+      <p class="text-sm font-semibold text-emerald-700">Test Accuracy</p>
+      <p class="text-3xl font-bold text-emerald-800 mt-2">
+        {{ stats.test_accuracy }}%
+      </p>
+    </div>
+
+    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-6 shadow-sm">
+      <p class="text-sm font-semibold text-emerald-700">Average F1 Score</p>
+      <p class="text-3xl font-bold text-emerald-800 mt-2">
+        {{ stats.avg_f1 }}
+      </p>
+    </div>
+
+  </div>
+
+  <!-- ================= GRAFIK DISTRIBUSI DATASET ================= -->
+  <div class="bg-white border border-emerald-200 rounded-2xl p-8 shadow-sm mb-12">
+    <h3 class="text-xl font-semibold text-emerald-700 mb-6">
+      Distribusi Dataset
+    </h3>
+
+    <canvas id="datasetChart"></canvas>
+  </div>
+
+</main>
+
+<!-- ================= CHART JS ================= -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+  const trainData = {{ stats.train | tojson }};
+  const valData   = {{ stats.val | tojson }};
+  const testData  = {{ stats.test | tojson }};
+
+  const ctx = document.getElementById('datasetChart').getContext('2d');
+
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['Train', 'Validation', 'Test'],
+      datasets: [{
+        label: 'Jumlah Data',
+        data: [trainData, valData, testData],
+        backgroundColor: [
+          '#16a34a',
+          '#22c55e',
+          '#86efac'
+        ],
+        borderRadius: 8
+      }]
+    }
+  });
+</script>
+
+{% include "footer.html" %}

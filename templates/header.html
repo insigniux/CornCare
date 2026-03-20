@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>CornVision</title>
+  <link rel="icon" href="{{ url_for('static', filename='images/logo.png') }}">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              600: '#16a34a',
+              700: '#15803d'
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+
+<body class="font-sans bg-white text-slate-900 min-h-screen flex flex-col">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 bg-white shadow-sm border-b border-emerald-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center justify-between">
+
+        <!-- Logo -->
+        <a href="{{ url_for('home') }}" class="flex items-center gap-3">
+          <img src="{{ url_for('static', filename='images/logo.png') }}"
+               class="h-9 w-9 rounded-xl shadow">
+          <h1 class="text-xl font-semibold text-emerald-700">
+            CornVision
+          </h1>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+          <a href="{{ url_for('home') }}" class="hover:text-emerald-600">Home</a>
+          <a href="{{ url_for('deteksi') }}" class="hover:text-emerald-600">Mulai Deteksi</a>
+          <a href="{{ url_for('riwayat') }}" class="hover:text-emerald-600">Riwayat</a>
+          <a href="{{ url_for('dashboard') }}" class="hover:text-emerald-600">Dashboard</a>
+          <a href="{{ url_for('evaluasi') }}" class="hover:text-emerald-600">Evaluasi Model</a>
+          <a href="{{ url_for('penanganan') }}" class="hover:text-emerald-600">Penanganan Penyakit</a>
+
+          {% if session.get('user') %}
+          <div class="flex items-center gap-3 ml-6 border-l pl-6 border-emerald-200">
+            <div class="h-8 w-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-sm font-bold">
+              {{ session.get('user')[0]|upper }}
+            </div>
+            <span class="text-emerald-700 font-semibold">
+              {{ session.get('user') }}
+            </span>
+            <a href="{{ url_for('logout') }}"
+               class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg text-xs font-semibold">
+               Logout
+            </a>
+          </div>
+          {% endif %}
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT WRAPPER -->
+  <main class="flex-1 flex items-center justify-center">
